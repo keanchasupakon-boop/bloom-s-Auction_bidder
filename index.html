@@ -1160,15 +1160,15 @@
 <!-- Play Screen QR Modal (แสดง QR Code ให้นักเรียนสแกนกลับเข้าทีมเดิมในคาบถัดไป) -->
   <div id="play-qr-modal" class="hidden fixed inset-0 z-[75] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="animate-modal-in w-full max-w-sm bg-[#0F172A] text-white border border-slate-700 rounded-3xl p-6 shadow-2xl text-center space-y-4">
-      <div class="flex items-center justify-between">
-        <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">สแกนเพื่อกลับเข้าทีมเดิม</span>
+<div class="flex items-center justify-between">
+        <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">สแกนเข้าห้อง / เพิ่มทีมใหม่</span>
         <button onclick="closePlayQrModal()" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
       <div>
         <div id="play-qr-room-code" class="font-display font-bold text-4xl text-amber-400 tracking-wider tabular-nums">SKY-26</div>
-        <p class="text-xs text-slate-400 mt-1">หากเปลี่ยนมือถือ ให้สแกนแล้วกดเลือกชื่อทีมเดิมของตัวเองได้เลย</p>
+        <p class="text-xs text-slate-400 mt-1">สแกนเพื่อเลือกทีมเดิม หรือกดสร้างทีมใหม่เข้าร่วมระหว่างเกมได้เลย (คะแนนเริ่ม 0 / เหรียญเท่าตอนต้น)</p>
       </div>
       <div class="bg-white rounded-2xl p-4 inline-block shadow-md mx-auto">
         <img id="play-qr-img" src="" alt="QR Code กลับเข้าห้อง" class="w-52 h-52 mx-auto rounded-lg" />
@@ -1320,12 +1320,21 @@
           <div id="student-picker-list" class="space-y-2.5 overflow-y-auto flex-1 pr-0.5"></div>
         </div>
 
-        <button
-          onclick="closeStudentTeamPicker()"
-          class="w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold cursor-pointer"
-        >
-          กลับหน้ากรอกรหัสห้อง
-        </button>
+<div class="space-y-2">
+          <button
+            onclick="closeStudentTeamPicker()"
+            class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 active:scale-95 text-slate-950 font-display font-bold text-sm flex items-center justify-center gap-1.5 shadow-lg cursor-pointer transition-all"
+          >
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span>+ สร้างทีมใหม่เข้าร่วมระหว่างเกม</span>
+          </button>
+          <button
+            onclick="closeStudentTeamPicker()"
+            class="w-full py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold cursor-pointer"
+          >
+            กลับหน้ากรอกรหัสห้อง
+          </button>
+        </div>
       </div>
 
       <!-- Student Screen 2: Live Controller -->
@@ -1683,9 +1692,9 @@ import {
             }
           }
 
-          // 2. ถ้าห้องเริ่มเกมไปแล้ว (เช่น Resume คาบใหม่) ให้ส่งไปหน้าเลือกทีมเดิมแทน
-          if (gs.screen !== 'lobby') {
-            return { ok: false, needPicker: true, reason: 'ห้องนี้เริ่มเกมไปแล้ว กรุณาเลือกทีมเดิมของคุณครับ' };
+// 2. อนุญาตให้สร้างทีมใหม่ได้ทั้งในหน้า Lobby และระหว่างเล่น (บล็อกเฉพาะตอนจบเกมแล้ว)
+          if (gs.screen === 'podium') {
+            return { ok: false, needPicker: true, reason: 'เกมนี้จบไปแล้วครับ' };
           }
 
           // 3. สร้างทีมใหม่ในหน้า Lobby พร้อมล็อกเครื่องเป็นเจ้าของทีมทันที
